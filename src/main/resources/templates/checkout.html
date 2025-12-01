@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문서 - 현욱 카페</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .checkout-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--text-muted);
+            padding-bottom: 0.5rem;
+        }
+
+        .order-summary {
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .checkout-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .checkout-form input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--text-muted);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 4px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>현욱 카페</h1>
+    </header>
+
+    <div class="container">
+        <div class="checkout-container">
+            <h2 class="checkout-title">주문서 작성</h2>
+
+            <div class="order-summary">
+                <h3 class="section-title">주문 내역</h3>
+                <div class="summary-item" th:each="item : ${cartItems}">
+                    <span th:text="${item.product.name} + ' x ' + ${item.quantity}">상품명 x 1</span>
+                    <span th:text="${#numbers.formatInteger(item.product.price * item.quantity, 0, 'COMMA') + ' KRW'}">0
+                        KRW</span>
+                </div>
+                <div class="summary-total">
+                    <span>총 결제 금액</span>
+                    <span th:text="${#numbers.formatInteger(totalPrice, 0, 'COMMA') + ' KRW'}">0 KRW</span>
+                </div>
+            </div>
+
+            <form class="checkout-form" th:action="@{/order/place}" method="post">
+                <h3 class="section-title">배송지 정보</h3>
+
+                <label for="name">이름</label>
+                <input type="text" id="name" name="name" required placeholder="받으실 분의 성함을 입력하세요">
+
+                <label for="phone">전화번호</label>
+                <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000">
+
+                <label for="address">주소</label>
+                <input type="text" id="address" name="address" required placeholder="배송지 주소를 입력하세요">
+
+                <button type="submit" class="btn btn-submit">결제하기</button>
+            </form>
+
+            <a href="/cart" class="back-link">← 장바구니로 돌아가기</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 현욱 카페. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

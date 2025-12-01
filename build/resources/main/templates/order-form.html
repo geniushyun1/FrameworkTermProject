@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문 - 현욱 카페</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .order-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--text-muted);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 2rem;
+        }
+
+        .product-image {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 8px;
+            filter: sepia(20%) contrast(110%);
+        }
+
+        .order-details {
+            flex: 1;
+        }
+
+        .product-category {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .product-name {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin: 0 0 1rem 0;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .order-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .order-form input,
+        .order-form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--text-muted);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 4px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>현욱 카페</h1>
+    </header>
+
+    <div class="container">
+        <div class="order-container">
+            <div class="product-image">
+                <img th:src="${product.imageUrl}" th:alt="${product.name}">
+            </div>
+            <div class="order-details">
+                <div class="product-category" th:text="${product.category}">카테고리</div>
+                <h2 class="product-name" th:text="${product.name}">상품명</h2>
+                <div class="product-price" th:text="${#numbers.formatInteger(product.price, 0, 'COMMA') + ' KRW'}">0 KRW
+                </div>
+                <p th:text="${product.description}">설명</p>
+
+                <form class="order-form" th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <label for="quantity">수량</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+
+                    <label for="notes">요청 사항</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+
+                    <button type="submit" class="btn">장바구니 담기</button>
+                </form>
+
+                <a href="/" class="back-link">← 메뉴로 돌아가기</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 현욱 카페. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
